@@ -23,7 +23,7 @@ async function sync(){if(!sb||!db||busy)return;const user=(await sb.auth.getSess
   ok(await sb.from('items').upsert(up.map(x=>({...x,user_id:user.id}))));
   keep('days',days);keep('time',time);keep('words',words);keep('goals',goals);render();status(skipped?`Synced, but ${skipped} file(s) failed (too big or no space?)`:'✓ Synced')}
  catch(e){status('Sync failed. Will retry.')}finally{busy=false}}
-window.bindAccount=()=>$('account').onclick=async()=>{if(!sb)return alert('Add your Supabase values to config.js first.');const s=(await sb.auth.getSession()).data.session;
+window.bindAccount=()=>$('account').onclick=async()=>{if(!sb)return alert('config.js is empty or has a mistake. Check the two values, quotes and semicolons.');const s=(await sb.auth.getSession()).data.session;
  if(s)return show(s.user.email,[el('button','Sync now',sync),el('button','Sign out',async()=>{await sb.auth.signOut();status('Signed out');$('panel').close()})]);
  const em=Object.assign(el('input'),{type:'email',placeholder:'Email'}),pw=Object.assign(el('input'),{type:'password',placeholder:'Password (6+ characters)'}),msg=el('p','');
  const go=fn=>async()=>{const r=await sb.auth[fn]({email:em.value.trim(),password:pw.value});if(r.error)msg.textContent=r.error.message;else if(!r.data.session)msg.textContent='Check your email to confirm, then sign in.';else{$('panel').close();sync()}};
