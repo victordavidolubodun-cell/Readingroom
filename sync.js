@@ -9,15 +9,10 @@ async function sync(){if(!sb||!db||busy)return;const user=(await sb.auth.getSess
  try{localStorage.owner=user.id;const rows=[];for(let i=0;;i+=1000){const d=ok(await sb.from('items').select('id,data,updated').order('id').range(i,i+999));rows.push(...d);if(d.length<1000)break}
   const far=new Map(rows.map(r=>[r.id,r])),up=[],open=id=>!$('reader').hidden&&cur?.id===id;
   for(const r of rows){if(r.id.startsWith('b:')){const id=r.id.slice(2),i=books.findIndex(b=>b.id===id),l=books[i];if(open(id)||(l&&(l.u||0)>=r.updated))continue;
-     const b={...r.data,id,file:l&&!r.data.del&&l.fv===r.data.fv?l.file:undefined};await tx('readwrite',s=>s.put(b));i<0?books.push(b):books[i]=b}
+     const b={...r.data,id,file:l&&!r.data.del?l.file:undefined};await tx('readwrite',s=>s.put(b));i<0?books.push(b):books[i]=b}
    else if(r.id.startsWith('w:')){const l=words.find(w=>w.w===r.data.w);if(!l)words.push(r.data);else if((r.data.u||0)>(l.u||0))Object.assign(l,r.data)}
    else if(r.id==='meta'){const m=r.data;Object.assign(days,m.days);for(const k in m.time)time[k]=Math.max(time[k]||0,m.time[k]);if((m.gu||0)>(+localStorage.gu||0)){goals=m.goals;localStorage.gu=m.gu}else goals={...m.goals,...goals}}}
-  for(const b of books){const path=user.id+'/'+b.id;
-   if(b.file&&!b.fv){b.fv=1;b.u=b.u||1}
-   try{if(b.file&&b.up!==b.fv){ok(await sb.storage.from('books').upload(path,b.file,{upsert:true}));b.up=b.fv;b.u=Date.now();await tx('readwrite',s=>s.put(b))}
-    else if(!b.file&&!b.del&&b.fv&&b.up===b.fv){b.file=ok(await sb.storage.from('books').download(path));await tx('readwrite',s=>s.put(b))}
-    if(b.del&&b.up){ok(await sb.storage.from('books').remove([path]));delete b.up;b.u=Date.now();await tx('readwrite',s=>s.put(b))}}catch(e){skipped++}
-   if((b.u||0)>(far.get('b:'+b.id)?.updated??-1)){const {file,id,...data}=b;up.push({id:'b:'+id,data,updated:b.u||0})}}
+  for(const b of books){if((b.u||0)>(far.get('b:'+b.id)?.updated??-1)){const {file,id,...data}=b;up.push({id:'b:'+id,data,updated:b.u||0})}}
   for(const w of words)if((w.u||0)>(far.get('w:'+w.w)?.updated??-1))up.push({id:'w:'+w.w,data:w,updated:w.u||0});
   up.push({id:'meta',data:{days,time,goals,gu:+localStorage.gu||0},updated:Date.now()});
   ok(await sb.from('items').upsert(up.map(x=>({...x,user_id:user.id}))));
@@ -27,5 +22,7 @@ window.bindAccount=()=>$('account').onclick=async()=>{if(!sb)return alert('confi
  if(s)return show(s.user.email,[el('button','Sync now',sync),el('button','Sign out',async()=>{await sb.auth.signOut();status('Signed out');$('panel').close()})]);
  const em=Object.assign(el('input'),{type:'email',placeholder:'Email'}),pw=Object.assign(el('input'),{type:'password',placeholder:'Password (6+ characters)'}),msg=el('p','');
  const go=fn=>async()=>{const r=await sb.auth[fn]({email:em.value.trim(),password:pw.value});if(r.error)msg.textContent=r.error.message;else if(!r.data.session)msg.textContent='Check your email to confirm, then sign in.';else{$('panel').close();sync()}};
- show('Your account',[em,pw,el('button','Sign in',go('signInWithPassword')),el('button','Create account',go('signUp')),msg])};
+ show('Your account',[em,pw,el('button','Sign in',go('signInWithPassword')),el('button','Create account',go('signUp')),el('button','Continue with Google',async()=>{const r=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/'}});if(r.error)msg.textContent=r.error.message}),el('button','Forgot password?',async()=>{const m=em.value.trim();if(!m){msg.textContent='Type your email first.';return}const r=await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+'/'});msg.textContent=r.error?r.error.message:'If that email has an account, a reset link is on its way.'}),msg])};
 addEventListener('online',sync);document.addEventListener('visibilitychange',sync);setInterval(sync,60000);
+window.adminStats=async()=>{if(!sb||!navigator.onLine)return null;try{const r=await sb.rpc('admin_stats');return r.error?null:r.data}catch(e){return null}};
+sb?.auth.onAuthStateChange(ev=>setTimeout(()=>{if(ev==='SIGNED_IN')sync();if(ev!=='PASSWORD_RECOVERY')return;const i=Object.assign(el('input'),{type:'password',placeholder:'New password (6+ characters)'}),msg=el('p','');show('Set a new password',[i,el('button','Save password',async()=>{const r=await sb.auth.updateUser({password:i.value});msg.textContent=r.error?r.error.message:'Password changed.'}),msg])},500));
