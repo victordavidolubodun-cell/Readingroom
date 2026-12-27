@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2a8f"><link rel="manifest" href="manifest.json"><title>Reading Room</title>
+<style>
+:root{--bg:#07102b;--card:#101d45;--bar:#0b2a8f;--ink:#eef6f8;--mut:#93adb5;--y:#ffc933}.light{--bg:#eef3ff;--card:#fff;--ink:#0b1a44;--mut:#51608c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Roboto,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:0;border-radius:10px;padding:10px;max-width:100%}button{cursor:pointer;transition:transform .15s}button:active{transform:scale(.88)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}.on svg.i{fill:var(--y);stroke:var(--y)}.ic{background:none;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bar);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}header h1{margin:0;font-size:21px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.flame{color:var(--y);font-weight:800;font-size:19px}
+.week{display:flex;gap:6px;margin:8px 0 4px}.week i{flex:1;height:6px;border-radius:3px;background:#ffffff30}.week i.d{background:var(--y)}header small{opacity:.85}
+main{padding:8px 8px 90px;max-width:700px;margin:auto}
+.card{display:flex;gap:14px;background:var(--card);border-radius:10px;padding:12px;margin:8px 0;animation:in .4s both}@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.cv{width:96px;height:138px;flex:none;border-radius:2px 7px 7px 2px;object-fit:cover;background:linear-gradient(135deg,#0b6e8c,#07303d);color:#fff;font:700 13px/1.3 Georgia,serif;padding:8px;overflow:hidden;box-shadow:3px 4px 10px #0008}img.cv{padding:0}
+.in{flex:1;min-width:0;display:flex;flex-direction:column}.in small{color:var(--mut)}.line{margin-top:auto;height:3px;background:#8886;position:relative;border-radius:2px}.line b{position:absolute;left:0;top:0;height:3px;background:var(--y)}.line b::after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:9px;background:var(--y)}
+.acts{display:flex;justify-content:space-between;color:var(--mut);margin-top:6px}.acts button{padding:6px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0a1a52;padding-bottom:env(safe-area-inset-bottom);z-index:5}nav button{flex:1;background:none;color:#8fa9b1;font-size:11px;padding:8px 0;border-radius:0}nav button.on{color:var(--y)}nav .on svg.i{fill:none}nav svg{display:block;margin:auto}
+#reader{position:fixed;inset:0;z-index:10;background:#fff;display:flex;flex-direction:column;animation:openbook .55s ease-out;transform-origin:left}@keyframes openbook{from{transform:perspective(1400px) rotateY(-70deg) scale(.7);opacity:0}}
+.rb{background:var(--bar);color:#fff;padding:6px 8px}#rtop{padding-top:calc(6px + env(safe-area-inset-top))}.rb .ic{color:#fff}#rtitle{font-size:13px;opacity:.9;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage{flex:1;min-height:0;position:relative;box-shadow:inset 14px 0 18px -14px #0006}#page{position:absolute;inset:0;overflow:auto}#page canvas{display:block;margin:auto}
+.fn{animation:fn .45s ease-out}.fp{animation:fp .45s ease-out}@keyframes fn{from{transform:perspective(1200px) rotateY(55deg);transform-origin:left;filter:brightness(.6)}to{transform-origin:left}}@keyframes fp{from{transform:perspective(1200px) rotateY(-55deg);transform-origin:right;filter:brightness(.6)}to{transform-origin:right}}
+#slider{width:100%;accent-color:#38bdf8;padding:0;background:none}#num{text-align:center}
+#pens{position:absolute;bottom:8px;left:8px;right:8px;background:#0a1a52;border-radius:14px;display:flex;justify-content:space-around;align-items:center;color:#fff;z-index:3;animation:in .25s}#pens button{background:none;color:#fff;padding:4px}
+.pw{position:relative;margin:auto}.tl{position:absolute;inset:0;overflow:hidden;line-height:1}.tl span,.tl br{position:absolute;white-space:pre;color:transparent;transform-origin:0 0}.hl{position:absolute;opacity:.35;pointer-events:none}
+dialog{width:100%;max-width:600px;max-height:85%;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);padding:16px}dialog[open]{animation:in .3s}dialog::backdrop{background:#000a}textarea{width:100%;min-height:90px}.box{background:var(--card);border-radius:10px;padding:12px;margin:6px 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.hero{background:linear-gradient(135deg,#0b2a8f,#2b62ff);color:#fff;border-radius:22px;padding:16px;margin:6px 0;animation:in .4s}.hero .flame{font-size:30px}.hero p{margin:8px 0 0}.y{background:var(--y);color:#0b1a44;font-weight:700}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.tile{flex:none;min-width:92px;text-align:left;border-bottom:4px solid var(--c);font-size:13px}.tile.on{background:var(--c);color:#fff}.scroll .on{outline:2px solid var(--y)}
+.grid #books{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid .card{display:block;margin:0;padding:6px;font-size:12px}.grid .cv{width:100%;height:auto;aspect-ratio:2/3}.grid .acts,.grid .in small,.grid .go{display:none}
+.lines .cv{display:none}.lines .card{padding:8px 12px;margin:5px 0}.lines .acts,.lines .line{display:none}.go{align-self:flex-start;padding:4px 12px;margin-top:4px;font-size:13px}
+.doc{background:#fff;color:#111;padding:20px;min-height:100%;line-height:1.6;overflow-wrap:anywhere}.doc img,.doc table{max-width:100%}.night{background:#101416;color:#cfd8dc}.doc mark{color:inherit}
+</style></head><body>
+<header><div class="top"><h1 id="heading">📚 Reading Room</h1><span class="flame" id="streak"></span></div></header>
+<main><div id="home"></div><div id="list"></div></main><nav id="nav"></nav>
+<input type="file" id="files" multiple accept=".pdf,.epub,.docx,.txt,.json" hidden>
+<div id="reader" hidden><div class="rb" id="rtop"><div class="top" id="tools"></div><div id="rtitle"></div></div><div id="stage"><div id="page"></div><div id="pens" hidden></div></div><div class="rb" id="rbot"><div id="num"></div><input type="range" id="slider" min="1"></div></div>
+<dialog id="panel"><div id="body"></div><p><button id="shut">Close</button></p></dialog>
+<script src="jszip.min.js"></script><script src="epub.min.js"></script><script src="pdf.min.js"></script><script src="mammoth.browser.min.js"></script><script src="supabase.js"></script><script src="config.js"></script><script src="app.js"></script><script src="sync.js"></script></body></html>
