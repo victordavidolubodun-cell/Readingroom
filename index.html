@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b2a8f"><link rel="manifest" href="manifest.json"><title>Reading Room</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b2a8f"><link rel="manifest" href="manifest.json"><title>Reading Room</title>
 <style>
 :root{--bg:#07102b;--card:#101d45;--bar:#0b2a8f;--ink:#eef6f8;--mut:#93adb5;--y:#ffc933}.light{--bg:#eef3ff;--card:#fff;--ink:#0b1a44;--mut:#51608c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Roboto,system-ui,sans-serif}
@@ -27,6 +27,8 @@ dialog{width:100%;max-width:600px;max-height:85%;margin:auto auto 0;border:0;bor
 .grid #books{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid .card{display:block;margin:0;padding:6px;font-size:12px}.grid .cv{width:100%;height:auto;aspect-ratio:2/3}.grid .acts,.grid .in small,.grid .go{display:none}
 .lines .cv{display:none}.lines .card{padding:8px 12px;margin:5px 0}.lines .acts,.lines .line{display:none}.go{align-self:flex-start;padding:4px 12px;margin-top:4px;font-size:13px}
 .doc{background:#fff;color:#111;padding:20px;min-height:100%;line-height:1.6;overflow-wrap:anywhere}.doc img,.doc table{max-width:100%}.night{background:#101416;color:#cfd8dc}.doc mark{color:inherit}
+.hero,.in{overflow-wrap:anywhere;min-width:0}.grid #books{grid-template-columns:repeat(3,minmax(0,1fr))!important}body{overflow-x:hidden}#rtop button{padding:6px 14px}
+html,body,#page{touch-action:pan-x pan-y}.card,.hero,#reader,#pens,dialog[open]{animation:none!important}
 </style></head><body>
 <header><div class="top"><h1 id="heading">📚 Reading Room</h1><span class="flame" id="streak"></span></div></header>
 <main><div id="home"></div><div id="list"></div></main><nav id="nav"></nav>
