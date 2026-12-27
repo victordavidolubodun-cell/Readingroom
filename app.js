@@ -51,9 +51,19 @@ function edit(b){const sel=(v,list)=>{const s=el('select');s.append(...list.map(
  show('Edit book',[t,c,y,st,el('p','Planned start'),p,el('button','Save',()=>{$('panel').close();change(b,{title:t.value.trim()||b.title,category:c.value,year:y.value,planned:p.value,done:st.value==='Finished',last:st.value==='Planned'?0:b.last||Date.now()})})])}
 function home(all){const y=year(),shelf=all.filter(b=>b.year===y),mine=shelf.filter(b=>!b.skip),done=mine.filter(b=>b.done).length,goal=goals[y]||(y==='2027'?50:mine.length||1),n=header(),m=day().slice(0,7);
  const month=all.filter(b=>!b.done&&!b.skip&&(b.last||(b.planned||'').startsWith(m))).sort((a,b)=>(b.last||0)-(a.last||0));
- const hero=el('div');hero.className='hero';const bar=el('div');bar.className='line';const f=el('b');f.style.width=Math.min(100,done/goal*100)+'%';bar.append(f);
- hero.append(el('div',`🔥 ${n}-day streak`),el('p',`${done} of ${goal} finished · ${mine.filter(b=>!b.done&&b.last).length} reading · ${mine.length} on your ${y} list · ${Math.round((time[day()]||0)/60)} min today`),bar,el('p','Today: '+(month[0]?'read '+month[0].title:'pick a book to start')),el('p',(mine.length||!all.length?'This month: ':'Your books are under another year. This month: ')+(month.map(b=>b.title).slice(0,5).join(', ')||'nothing planned yet')));
- const today=el('button',days[day()]?'✓ Read today':'I read today',()=>{log();render()});today.className='y';hero.append(el('p'),today);
+ const hero=el('div');hero.className='hero';
+ const box=(cls,...kids)=>{const d=el('div');d.className=cls;d.append(...kids);return d};
+ const ring=box('ring',box('',el('b',String(done)),el('small','of '+goal)));ring.style.setProperty('--p',Math.min(100,done/goal*100));
+ const stats=box('stats',...[['🔥',n,'day streak'],['📖',mine.filter(b=>!b.done&&b.last).length,'reading'],['⏱',Math.round((time[day()]||0)/60),'min today']].map(([ic,v,l])=>box('stat',el('b',ic+' '+v),el('small',l))));
+ const today=el('button',days[day()]?'✓ Read today':'I read today',()=>{log();render()});today.className='y';
+ hero.append(box('htop',ring,box('grow',el('b',y+' reading goal'),el('small',mine.length+' books on your list'),today)),stats);
+ const cover=b=>{const c=el(b.cover?'img':'div',b.cover?'':nice(b.title));c.className='cv';if(b.cover)c.src=b.cover;return c};
+ const open=b=>b.file?openBook(b):about(b),now=month[0];
+ let focus;if(now){const bar=box('line',el('b'));bar.firstChild.style.width=(now.pct||0)+'%';const go=el('button',now.last?'Continue reading ›':'Start reading ›');go.className='y';
+  focus=box('focus',cover(now),box('grow',el('span','TODAY’S READ'),el('b',nice(now.title)),bar,el('small',(now.pct||0)+'% done'),go));focus.onclick=()=>open(now)}
+ else focus=box('focus',box('grow',el('b','Pick today’s book'),el('small','Tap ＋ Add or Start on any book.')));
+ const shelfRow=box('shelfrow',...month.slice(0,12).map(b=>{const bar=box('line',el('b'));bar.firstChild.style.width=(b.pct||0)+'%';const d=box('mini',cover(b),bar,el('small',nice(b.title)));d.onclick=()=>open(b);return d}));
+ const extra=[focus];if(month.length)extra.push(el('h3','This month · '+month.length),shelfRow);
  const row=()=>{const r=el('div');r.className='scroll';return r};const cats=row();
  Object.entries(CATS).forEach(([k,[e,col]])=>{const b=el('button',`${e} ${k} · ${mine.filter(x=>(x.category||'Other')===k).length}`,()=>{cat=cat===k?'':k;render()});b.className='tile'+(cat===k?' on':'');b.style.setProperty('--c',col);cats.append(b)});
  const chips=row();['','Planned','Reading','Finished'].forEach(v=>{const b=el('button',v||'All',()=>{filt=v;render()});if(filt===v)b.className='on';chips.append(b)});
@@ -61,14 +71,14 @@ function home(all){const y=year(),shelf=all.filter(b=>b.year===y),mine=shelf.fil
  const g=el('button','🎯 Goal',()=>ask('How many books in '+y+'?',String(goal),v=>{goals[y]=+v||goal;keep('goals',goals);localStorage.gu=Date.now();soon();render()}));
  const views={cards:'▤ Cards',lines:'☰ Lines',grid:'▦ Grid'},keys=Object.keys(views),v=set.view||'cards';
  tools.append(ys,g,el('button',views[v],()=>{set.view=keys[(keys.indexOf(v)+1)%3];keep('set2',set);render()}));
- $('home').replaceChildren(hero,cats,chips,tools);
+ $('home').replaceChildren(hero,...extra,cats,chips,tools);
  return shelf.filter(b=>(!cat||(b.category||'Other')===cat)&&(!filt||stat(b)===filt))}
 function card(b,i){const c=el('div','',()=>b.file?openBook(b):about(b));c.className='card';c.style.animationDelay=Math.min(i,8)*50+'ms';
- const cv=el(b.cover?'img':'div',b.cover?'':b.title);cv.className='cv';if(b.cover)cv.src=b.cover;else cv.style.background=`linear-gradient(150deg,${(CATS[b.category]||CATS.Other)[1]},#0b1a44)`;
+ const cv=el(b.cover?'img':'div',b.cover?'':nice(b.title));cv.className='cv';if(b.cover)cv.src=b.cover;else cv.style.background=`linear-gradient(150deg,${(CATS[b.category]||CATS.Other)[1]},#0b1a44)`;
  const info=el('div');info.className='in';const line=el('div');line.className='line';const bar=el('b');bar.style.width=(b.done?100:b.pct||0)+'%';line.append(bar);
  const go=el('button',b.done?'✓ Finished':!b.file?'＋ Attach file':b.last?'Continue':'Start',e=>{e.stopPropagation();if(b.done)return about(b);b.file?openBook(b):pick(b)});go.className='go y';
  const acts=el('div');acts.className='acts';acts.append(btn('star','Favourite',()=>change(b,{fav:!b.fav}),b.fav?'ic on':'ic'),btn('check','Have read',()=>change(b,{done:!b.done}),b.done?'ic on':'ic'),btn('gear','Edit',()=>edit(b)),btn('dots','About',()=>about(b)));
- info.append(el('div',b.title),el('small',`${b.skip?'Not counted · ':''}${b.category||'Other'} · ${stat(b)}${b.type?' · '+b.type.toUpperCase():''}`),go,line,acts);c.append(cv,info);return c}
+ info.append(el('div',nice(b.title)),el('small',`${b.skip?'Not counted · ':''}${b.category||'Other'} · ${stat(b)}${b.type?' · '+b.type.toUpperCase():''}`),go,line,acts);c.append(cv,info);return c}
 function render(){header();[...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  $('home').replaceChildren();document.querySelector('main').className=tab==='more'?'':set.view||'';
  if(tab==='more')return more();const all=books.filter(b=>!b.del);
@@ -148,3 +158,4 @@ $('num').style.minWidth='110px';
 let flip=0;function animate(){if(!flip)return;const p=$('page'),c=p.classList;c.remove('fn','fp');void p.offsetWidth;c.add(flip>0?'fn':'fp');flip=0}
 function finish(pct){if(pct>=98&&!cur.done&&!cur.auto&&!cur.skip&&turns){cur.done=cur.auto=true}}
 const nozoom=d=>d.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});nozoom(document);
+function nice(t){return t.replace(/_?OceanofPDF\.com_?/i,'').replace(/\(\s*PDFDrive[^)]*\)(-\d+)?/i,'').replace(/_+/g,' ').replace(/\s+/g,' ').replace(/\s*--\s*/g,' · ').trim()||t}

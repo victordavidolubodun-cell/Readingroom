@@ -29,6 +29,11 @@ dialog{width:100%;max-width:600px;max-height:85%;margin:auto auto 0;border:0;bor
 .doc{background:#fff;color:#111;padding:20px;min-height:100%;line-height:1.6;overflow-wrap:anywhere}.doc img,.doc table{max-width:100%}.night{background:#101416;color:#cfd8dc}.doc mark{color:inherit}
 .hero,.in{overflow-wrap:anywhere;min-width:0}.grid #books{grid-template-columns:repeat(3,minmax(0,1fr))!important}body{overflow-x:hidden}#rtop button{padding:6px 14px}
 html,body,#page{touch-action:pan-x pan-y}.card,.hero,#reader,#pens,dialog[open]{animation:none!important}
+.htop,.focus{display:flex;gap:16px;align-items:center}.grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ring{width:104px;height:104px;flex:none;border-radius:50%;background:conic-gradient(var(--y) calc(var(--p)*1%),#ffffff2b 0);display:grid;place-items:center}.ring>div{width:82px;height:82px;border-radius:50%;background:#1438b0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring b{font-size:30px;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.stat{background:#ffffff1c;border-radius:14px;padding:8px;text-align:center;display:flex;flex-direction:column}.stat b{font-size:19px}
+.focus{background:var(--card);border-radius:20px;padding:14px;margin:10px 0;border-left:6px solid var(--y);cursor:pointer;box-shadow:0 8px 22px #0b1a4426}.focus span{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#2b62ff}.focus .grow>b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}.focus .line{width:100%;margin:4px 0}
+.shelfrow{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;border-bottom:6px solid #2b62ff55;margin-bottom:8px}.mini{flex:none;width:96px;cursor:pointer}.mini .line{margin:8px 4px}.mini small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}h3{margin:12px 2px 6px}
 </style></head><body>
 <header><div class="top"><h1 id="heading">📚 Reading Room</h1><span class="flame" id="streak"></span></div></header>
 <main><div id="home"></div><div id="list"></div></main><nav id="nav"></nav>
