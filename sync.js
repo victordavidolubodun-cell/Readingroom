@@ -1,4 +1,4 @@
-const sb=SUPA_URL&&SUPA_KEY?supabase.createClient(SUPA_URL,SUPA_KEY):null;let busy=false,later;
+const sb=(()=>{try{return SUPA_URL&&SUPA_KEY?supabase.createClient(SUPA_URL.trim(),SUPA_KEY.trim()):null}catch(e){return null}})();let busy=false,later;
 const status=t=>{if($('sync'))$('sync').textContent=t};
 const soon=()=>{clearTimeout(later);later=setTimeout(sync,5000)};
 const ok=r=>{if(r.error)throw r.error;return r.data};
