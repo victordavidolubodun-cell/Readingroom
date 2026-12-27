@@ -1,3 +1,2 @@
-// Paste your two Supabase values between the quotes
-const https://pswrxkezwlabjtbnlxjk.supabase.co='';
-const sb_publishable_hnMQc4pfmO3R_qtguUwbIg_1wbKTpUR=''; // publishable or anon key, NEVER the secret key
+const SUPA_URL='https://pswrxkezwlabjtbnlxjk.supabase.co';
+const SUPA_KEY='sb_publishable_hnMQc4pfmO3R_qtguUwbIg_1wbKTpUR';
