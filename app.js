@@ -90,7 +90,7 @@ const worker=()=>pdfjsLib.GlobalWorkerOptions.workerSrc=window.WORKER||'pdf.work
 function more(){const g=el('input');g.type='number';g.placeholder='2027 goal (50)';g.value=goals[2027]||'';g.onchange=()=>{goals[2027]=+g.value;keep('goals',goals);localStorage.gu=Date.now();soon();header()};
  const row=(t,f)=>{const b=el('button',t,f);b.className='box';b.style.cssText='display:block;width:100%;text-align:left';return b};
  const acc=$('account')||Object.assign(row('👤 Account and sync'),{id:'account'}),st=$('sync')||Object.assign(el('small'),{id:'sync'});
- $('list').replaceChildren(g,row('📖 My words',myWords),row('⏰ Daily reminders',reminders),acc,st,row('🌓 Dark / light',()=>{set.light=!set.light;style()}),row('⇪ Restore a backup',()=>pick(null)),row('⇩ Back up list',backup),row('✨ What’s new',whatsNew),row('💬 Help & support',help));window.bindAccount?.()}
+ $('list').replaceChildren(g,row('📖 My words',myWords),row('⏰ Daily reminders',reminders),acc,st,row('🌓 Dark / light',()=>{set.light=!set.light;style()}),row('⇪ Restore a backup',()=>pick(null)),row('⇩ Back up list',backup),row('✨ What’s new',whatsNew),row('💬 Help & support',help),row('📤 Share the app',shareApp));window.bindAccount?.()}
 function backup(){const o={};books.filter(b=>!b.del).forEach(({file,id,up,fv,...b})=>o[id]=b);const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({books:o,days,goals,time,words})]));a.download='reading-backup.json';a.click()}
 function about(b){const note=(t,f)=>{const d=el('div',t,f);d.className='box';return d};
  const go=p=>{$('panel').close();openBook(b,p)};
@@ -159,7 +159,7 @@ let flip=0;function animate(){if(!flip)return;const p=$('page'),c=p.classList;c.
 function finish(pct){if(pct>=98&&!cur.done&&!cur.auto&&!cur.skip&&turns){cur.done=cur.auto=true}}
 const nozoom=d=>d.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});nozoom(document);
 function nice(t){return t.replace(/_?OceanofPDF\.com_?/i,'').replace(/\(\s*PDFDrive[^)]*\)(-\d+)?/i,'').replace(/_+/g,' ').replace(/\s+/g,' ').replace(/\s*--\s*/g,' · ').trim()||t}
-const NEWS=[['28 December 2026',['New link preview.','Updated privacy note.']],['27 December 2026',['Sign in with Google.','Forgot password option.','Book files now stay on your own device. Lists, progress, highlights and lessons still sync.','Attaching a file keeps your place and highlights.','New Help & support and What’s new pages.','Install reminder.','New Today’s Read card, goal ring and monthly shelf.','Better reading on laptops and phones: layouts, arrows and text size.']],['26 December 2026',['First version: book list, reader, highlights, dictionary, streaks and sync.']]];
+const NEWS=[['28 December 2026',['Share the app with your friends.','New link preview.','Updated privacy note.']],['27 December 2026',['Sign in with Google.','Forgot password option.','Book files now stay on your own device. Lists, progress, highlights and lessons still sync.','Attaching a file keeps your place and highlights.','New Help & support and What’s new pages.','Install reminder.','New Today’s Read card, goal ring and monthly shelf.','Better reading on laptops and phones: layouts, arrows and text size.']],['26 December 2026',['First version: book list, reader, highlights, dictionary, streaks and sync.']]];
 function whatsNew(){show('What’s new',NEWS.flatMap(([d,l])=>[el('small',d),...l.map(x=>el('p','• '+x))]))}
 const link=(text,href)=>{const x=el('a',text);x.href=href;x.target='_blank';x.rel='noopener';x.style.color='#4f8cff';return x};
 function help(){const line=(...k)=>{const p=el('p');p.append(...k);return p};
@@ -171,3 +171,12 @@ async function adminRow(){const d=await window.adminStats?.();if(!d||tab!=='more
  const go=el('button','Install',async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null}else show('How to install',[el('p',ios?'1. Open this page in Safari and tap Share. 2. Tap “Add to Home Screen”.':'Open your browser menu, then tap “Install app” or “Add to Home screen”.'),el('p','Already installed? Open it from your home screen.')])});
  go.style.cssText='background:#0b2a8f;color:#fff;font-weight:700';bar.append(text,go);document.body.append(bar);document.querySelector('main').style.paddingBottom='160px';
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>bar.remove())})();
+const SHARE='I’ve been using TVO Reading Room to plan my books and keep my reading streak 📚🔥 Come read with me:',URL_='https://tvoreadingroom.vercel.app/';
+async function shareApp(){if(navigator.share){try{await navigator.share({title:'TVO Reading Room',text:SHARE,url:URL_})}catch(e){}return}
+ const x=el('a','Share on WhatsApp');x.href='https://wa.me/?text='+encodeURIComponent(SHARE+' '+URL_);x.target='_blank';x.rel='noopener';x.style.color='#4f8cff';show('Share the app',[el('p',SHARE+' '+URL_),x])}
+function nudge(){if(window.DEMO||!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))return;const now=Date.now(),week=6048e5;if(!localStorage.since)localStorage.since=now;
+ if(now-localStorage.since<week||now-(+localStorage.nudged||0)<week||Object.keys(days).length<3||!$('reader').hidden||$('panel').open)return;localStorage.nudged=now;
+ const c=el('div');c.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;background:var(--card);border-left:5px solid var(--y);border-radius:14px;padding:12px;box-shadow:0 6px 20px #0006';
+ const yes=el('button','Share',()=>{c.remove();shareApp()});yes.style.cssText='background:#ffc933;color:#0b1a44;font-weight:700';
+ c.append(el('p','Enjoying your reading? Invite a friend to read with you 📚'),yes,' ',el('button','Not now',()=>c.remove()));document.body.append(c)}
+setTimeout(nudge,4000);
